@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+  <title>ApexScale | Analytics</title>
+  <link rel="stylesheet" href="assets/css/admin-analytics.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">A<span>apexscale</span></div>
+    <nav aria-label="Analytics sections">
+      <a class="active" href="#overview"><span aria-hidden="true">▦</span> Overview</a>
+      <a href="#traffic"><span aria-hidden="true">⌁</span> Traffic</a>
+      <a href="#leads"><span aria-hidden="true">◎</span> Leads</a>
+    </nav>
+    <button id="logoutBtn" class="logout" type="button">Sign out</button>
+  </aside>
+
+  <main id="dashboard" class="dashboard" hidden>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">ApexScale Commerce</p>
+        <h1>Analytics overview</h1>
+      </div>
+      <div class="controls">
+        <label for="rangePreset">Period</label>
+        <select id="rangePreset">
+          <option value="7d">Last 7 days</option>
+          <option value="30d" selected>Last 30 days</option>
+          <option value="90d">Last 90 days</option>
+          <option value="custom">Custom</option>
+        </select>
+        <div id="customRange" class="custom-range" hidden>
+          <input id="dateFrom" type="date" aria-label="From date">
+          <input id="dateTo" type="date" aria-label="To date">
+        </div>
+        <button id="refreshBtn" type="button" title="Refresh analytics" aria-label="Refresh analytics">↻</button>
+      </div>
+    </header>
+
+    <section id="overview" class="metrics" aria-label="Summary metrics">
+      <article><span>Total visitors</span><strong id="totalVisitors">—</strong><small id="visitorDelta">Live total</small></article>
+      <article><span>Unique visitors</span><strong id="uniqueVisitors">—</strong><small>Privacy-hashed identity</small></article>
+      <article><span>Form submissions</span><strong id="totalLeads">—</strong><small id="successfulLeads">— successful</small></article>
+      <article class="accent"><span>Conversion rate</span><strong id="conversionRate">—</strong><small>Unique visitors to leads</small></article>
+    </section>
+
+    <section id="traffic" class="grid">
+      <article class="panel traffic-panel">
+        <div class="panel-head"><div><p class="eyebrow">Visitor activity</p><h2>Traffic over time</h2></div><div id="liveState" class="live"><i></i> Live</div></div>
+        <div class="chart-wrap"><canvas id="trafficChart" role="img" aria-label="Traffic over time"></canvas></div>
+      </article>
+      <article class="panel periods">
+        <p class="eyebrow">Period totals</p>
+        <h2>Traffic breakdown</h2>
+        <dl><div><dt>Today</dt><dd id="todayTraffic">—</dd></div><div><dt>This week</dt><dd id="weekTraffic">—</dd></div><div><dt>This month</dt><dd id="monthTraffic">—</dd></div></dl>
+        <div class="service-list" id="serviceTraffic"></div>
+      </article>
+    </section>
+
+    <section id="leads" class="panel leads-panel">
+      <div class="panel-head"><div><p class="eyebrow">Lead pipeline</p><h2>Recent submissions</h2></div><span id="leadCount" class="count">0 records</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Visitor</th><th>Contact</th><th>Service</th><th>Marketplace</th><th>Status</th><th>Received</th></tr></thead>
+          <tbody id="leadsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <section id="loginView" class="login" aria-labelledby="loginTitle">
+    <form id="loginForm">
+      <div class="login-mark">A</div>
+      <p class="eyebrow">Secure administration</p>
+      <h1 id="loginTitle">Admin analytics</h1>
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <p id="loginError" class="error" role="alert" hidden></p>
+      <button type="submit">Sign in securely</button>
+    </form>
+  </section>
+
+  <div id="offlineNotice" class="offline" role="status" hidden>Analytics API unavailable. No data is being shown.</div>
+  <script src="assets/js/admin-analytics.js"></script>
+</body>
+</html>

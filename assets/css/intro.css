@@ -1,0 +1,234 @@
+html.future-intro-seen .future-intro { display: none; }
+
+.future-intro {
+  --intro-blue: #39a9ff;
+  --intro-cyan: #5ef7ff;
+  --intro-purple: #9a62ff;
+  --intro-gold: #d8b66b;
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(circle at 50% 46%, rgba(57, 169, 255, .12), transparent 28%),
+    radial-gradient(circle at 50% 50%, #10131c 0, #06070a 45%, #020304 100%);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .7s ease, visibility .7s ease;
+}
+
+.future-intro.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.future-intro__particles,
+.future-intro__grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.future-intro__grid {
+  opacity: .15;
+  background-image:
+    linear-gradient(rgba(94, 247, 255, .08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(94, 247, 255, .08) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(circle, #000 0%, transparent 68%);
+  transform: perspective(500px) rotateX(68deg) scale(1.7) translateY(30%);
+  transform-origin: bottom;
+}
+
+.future-intro__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: min(94vw, 760px);
+  min-height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.future-intro__status {
+  margin-bottom: clamp(18px, 3vh, 34px);
+  color: #dffaff;
+  font: 600 clamp(.68rem, 1.25vw, .82rem)/1.4 "Inter", sans-serif;
+  letter-spacing: .38em;
+  text-shadow: 0 0 16px rgba(94, 247, 255, .75);
+}
+
+.future-intro__status::after {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-left: 8px;
+  border-radius: 50%;
+  background: var(--intro-cyan);
+  box-shadow: 0 0 12px var(--intro-cyan);
+  animation: introPulse .8s ease-in-out infinite alternate;
+}
+
+.future-intro__orbit {
+  position: relative;
+  width: clamp(250px, 42vh, 390px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  margin-bottom: clamp(20px, 3.5vh, 38px);
+  perspective: 900px;
+}
+
+.future-intro__profile-glow {
+  position: absolute;
+  width: 58%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(from 90deg, var(--intro-blue), var(--intro-purple), var(--intro-gold), var(--intro-cyan), var(--intro-blue));
+  filter: blur(22px);
+  opacity: .5;
+  animation: introPulse 2s ease-in-out infinite alternate;
+}
+
+.future-intro__profile {
+  position: relative;
+  width: 58%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .62);
+  border-radius: 50%;
+  background: #111;
+  box-shadow:
+    0 0 0 5px rgba(57, 169, 255, .08),
+    0 0 38px rgba(57, 169, 255, .48),
+    0 0 68px rgba(154, 98, 255, .22);
+}
+
+.future-intro__profile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  filter: contrast(1.05) saturate(.92);
+}
+
+.future-intro__ring {
+  position: absolute;
+  inset: 8%;
+  border: 2px solid transparent;
+  border-top-color: var(--intro-cyan);
+  border-right-color: rgba(154, 98, 255, .82);
+  border-bottom-color: rgba(216, 182, 107, .62);
+  border-left-color: rgba(57, 169, 255, .72);
+  border-radius: 50%;
+  box-shadow:
+    0 0 9px rgba(94, 247, 255, .52),
+    inset 0 0 12px rgba(154, 98, 255, .18);
+}
+
+.future-intro__ring--one { animation: introSpin 5s linear infinite; }
+.future-intro__ring--two {
+  inset: 15%;
+  transform: rotateX(64deg) rotateZ(35deg);
+  border-width: 3px;
+  animation: introTiltOne 6.5s linear infinite;
+}
+.future-intro__ring--three {
+  inset: 2%;
+  transform: rotateY(68deg) rotateZ(-28deg);
+  animation: introTiltTwo 7.5s linear infinite reverse;
+}
+.future-intro__ring--four {
+  inset: 24%;
+  border-width: 1px;
+  border-top-color: var(--intro-gold);
+  border-right-color: var(--intro-blue);
+  animation: introSpin 3.8s linear infinite reverse;
+}
+
+.future-intro__identity h1 {
+  margin: 0 0 8px;
+  font: 800 clamp(2rem, 6vw, 4.15rem)/.95 "Plus Jakarta Sans", sans-serif;
+  letter-spacing: -.045em;
+  background: linear-gradient(90deg, #fff 12%, #75dfff 35%, #ad83ff 58%, #d8b66b 78%, #fff);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: introGradient 4s linear infinite;
+  filter: drop-shadow(0 0 18px rgba(94, 247, 255, .24));
+}
+
+.future-intro__identity p {
+  max-width: 680px;
+  margin: 0 auto;
+  color: rgba(229, 239, 255, .76);
+  font: 500 clamp(.68rem, 1.6vw, .92rem)/1.55 "Inter", sans-serif;
+  letter-spacing: .035em;
+}
+
+.future-intro__loader {
+  width: min(480px, 78vw);
+  margin-top: clamp(18px, 3vh, 30px);
+}
+
+.future-intro__track {
+  height: 3px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .13);
+  box-shadow: 0 0 12px rgba(57, 169, 255, .12);
+}
+
+.future-intro__track span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--intro-blue), var(--intro-cyan), var(--intro-purple), var(--intro-gold));
+  box-shadow: 0 0 14px var(--intro-cyan);
+  transition: width .12s linear;
+}
+
+.future-intro__progress {
+  margin-top: 8px;
+  color: rgba(223, 250, 255, .78);
+  font: 600 .68rem/1 "Inter", sans-serif;
+  letter-spacing: .18em;
+}
+
+@keyframes introSpin { to { transform: rotate(360deg); } }
+@keyframes introTiltOne { to { transform: rotateX(64deg) rotateZ(395deg); } }
+@keyframes introTiltTwo { to { transform: rotateY(68deg) rotateZ(332deg); } }
+@keyframes introGradient { to { background-position: -220% center; } }
+@keyframes introPulse { to { opacity: .78; transform: scale(1.06); } }
+
+@media (max-height: 650px) {
+  .future-intro__status { margin-bottom: 12px; }
+  .future-intro__orbit { width: 235px; margin-bottom: 12px; }
+  .future-intro__identity h1 { font-size: 2.15rem; }
+  .future-intro__loader { margin-top: 14px; }
+}
+
+@media (max-width: 520px) {
+  .future-intro__content { padding-inline: 14px; }
+  .future-intro__status { letter-spacing: .26em; }
+  .future-intro__orbit { width: min(74vw, 300px); }
+  .future-intro__identity p { max-width: 94%; line-height: 1.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .future-intro,
+  .future-intro * { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+
+body.future-intro-active { overflow: hidden; }
